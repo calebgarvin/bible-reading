@@ -24,6 +24,7 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="siteMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="site-menu" id="siteMenu" aria-label="Site menu" hidden>
       <a href="mailto:ideas@mcheyneplan.com">Contact us</a>
+      <button type="button" id="bgToggle"></button>
       <button type="button" id="installOpen">Add to home screen</button>
     </nav>
     <dialog class="install" id="install" aria-labelledby="installTitle">
@@ -54,6 +55,18 @@
   });
   menu.addEventListener("click",function(e){
     if(e.target.closest("a,button")) setMenu(false);
+  });
+
+  // The page script applies the saved setting on load; this switches it
+  const bgToggle=document.getElementById("bgToggle");
+  function labelBg(){
+    bgToggle.textContent=document.body.classList.contains("no-bg")?"Show background image":"Hide background image";
+  }
+  labelBg();
+  bgToggle.addEventListener("click",function(){
+    document.body.classList.toggle("no-bg");
+    localStorage.setItem("bgOn",!document.body.classList.contains("no-bg"));
+    labelBg();
   });
 
   installOpen.addEventListener("click",function(){ install.showModal(); });
