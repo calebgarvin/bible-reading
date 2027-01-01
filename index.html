@@ -357,6 +357,84 @@
     .plan-link { margin-bottom: 1rem; }
   }
 
+  /* New Year greeting */
+  .greeting {
+    position: fixed;
+    left: 50%;
+    bottom: calc(0.8rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(26rem, calc(100vw - 1.6rem));
+    max-height: calc(100vh - 1.6rem);
+    overflow-y: auto;
+    background-color: #faf6ef;
+    border: 1px solid #c4b79a;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(59, 47, 30, 0.12);
+    color: #2a1f0e;
+    z-index: 20;
+    animation: greeting-in 0.4s ease-out;
+  }
+  .greeting[hidden], .greeting-body[hidden] { display: none; }
+  .greeting-bar { display: flex; align-items: center; }
+  .greeting button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .greeting-expand {
+    flex: 1;
+    gap: 0.5rem;
+    padding: 0 0.25rem 0 1rem;
+    text-align: left;
+  }
+  .greeting-close { justify-content: center; width: 2.75rem; flex: none; }
+  .greeting svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: none;
+    stroke: #8a7a62;
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .greeting button:hover svg { stroke: #2a1f0e; }
+  .greeting-expand[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .greeting-expand[aria-expanded="false"] .greeting-bang { display: none; }
+  .greeting-body {
+    padding: 0 1rem 0.9rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .greeting-body p + p { margin-top: 0.6rem; }
+  .greeting-body a { color: inherit; }
+  body.dark .greeting {
+    background-color: #252525;
+    border-color: #4a3f30;
+    color: #e8dcc8;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  }
+  body.dark .greeting svg { stroke: #9a8a6e; }
+  body.dark .greeting button:hover svg { stroke: #e8dcc8; }
+  @keyframes greeting-in {
+    from { opacity: 0; transform: translate(-50%, 0.8rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .greeting { animation: none; }
+  }
+  /* Phones: leave room to scroll the footer links clear of the greeting */
+  @media (max-width: 480px) {
+    body.has-greeting { margin-bottom: 4rem; }
+  }
+
 </style>
 </head>
 <body>
@@ -393,6 +471,17 @@
   <div class="divider"></div>
   <p class="footer"><a href="calendar.html">Complete Robert Murray M’Cheyne’s Bible Reading Calendar &rarr;</a></p>
   <p class="plan-link" style="margin-top:0.6rem;margin-bottom:0"><a href="lfbc.html">LFBC 2027 Reading Plan &rarr;</a></p>
+</div>
+
+<div class="greeting" id="greeting" role="region" aria-label="New Year greeting" hidden>
+  <div class="greeting-bar">
+    <button class="greeting-expand" id="greetingExpand" aria-expanded="false" aria-controls="greetingBody"><span>Happy New Year from mcheyneplan.com<span class="greeting-bang">!</span></span><svg viewBox="0 0 12 12" aria-hidden="true"><polyline points="2,8 6,4 10,8"/></svg></button>
+    <button class="greeting-close" id="greetingClose" aria-label="Dismiss greeting"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+  </div>
+  <div class="greeting-body" id="greetingBody" hidden>
+    <p>We hope mcheyneplan.com played a small part in assisting the consistent reading of God’s Word in 2026, and hope the same will be true for 2027. We want this site to be a fast, easy, distractionless reference to help you read the Bible daily.</p>
+    <p>Have feedback or suggestions as to how we can improve this site to better aid your daily Bible reading? Email us at: <a href="mailto:ideas@mcheyneplan.com">ideas@mcheyneplan.com</a></p>
+  </div>
 </div>
 
 <script>
@@ -458,6 +547,32 @@ render();
   document.getElementById("bgToggle").addEventListener("click",function(){
     document.body.classList.toggle("no-bg");
     localStorage.setItem("bgOn",!document.body.classList.contains("no-bg"));
+  });
+})();
+
+// New Year greeting: shown January 1-7, 2027 (visitor's local time) until dismissed
+(function(){
+  const key="newYear2027Dismissed";
+  const start=new Date(2027,0,1),end=new Date(2027,0,8);
+  const box=document.getElementById("greeting");
+  const expand=document.getElementById("greetingExpand");
+  const body=document.getElementById("greetingBody");
+
+  setTimeout(function(){
+    const t=new Date();
+    if(t<start||t>=end||localStorage.getItem(key)==="true") return;
+    box.hidden=false;
+    document.body.classList.add("has-greeting");
+  },6000);
+
+  expand.addEventListener("click",function(){
+    body.hidden=!body.hidden;
+    expand.setAttribute("aria-expanded",String(!body.hidden));
+  });
+  document.getElementById("greetingClose").addEventListener("click",function(){
+    localStorage.setItem(key,"true");
+    box.hidden=true;
+    document.body.classList.remove("has-greeting");
   });
 })();
 
