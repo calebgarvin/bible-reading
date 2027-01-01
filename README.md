@@ -3,7 +3,7 @@
 
 <h2>Pages</h2>
 <p><strong>M'Cheyne Reading Plan</strong> (<code>index.html</code>) — Daily readings from Robert Murray M'Cheyne's plan, split into Family and Secret categories.</p>
-<p><strong>LFBC 2026 Chronological Plan</strong> (<code>lfbc.html</code>) — Daily readings from Living Faith Baptist Church's 2026 chronological Bible reading plan.</p>
+<p><strong>LFBC 2027 Chronological Plan</strong> (<code>lfbc.html</code>) — Daily readings from Living Faith Baptist Church's 2027 chronological Bible reading plan.</p>
 <p><strong>Full Calendars</strong> (<code>calendar.html</code>, <code>lfbc-calendar.html</code>) — Complete year-at-a-glance tables for each plan with today's row highlighted.</p>
 
 <h2>Features</h2>
