@@ -1,0 +1,103 @@
+/* Site menu and "Add to home screen" instructions, shared by index.html and lfbc.html */
+.menu-toggle {
+  position: fixed;
+  top: 0.8rem;
+  left: 0.8rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f5f0e8;
+  border: 1px solid #c4b79a;
+  border-radius: 50%;
+  color: #6b5a42;
+  cursor: pointer;
+  z-index: 30;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s, color 0.15s;
+}
+/* Larger touch area than the visible circle */
+.menu-toggle::after { content: ""; position: absolute; inset: -0.4rem; }
+.menu-toggle:hover { background-color: #e6ddd0; color: #3b2f1e; }
+.menu-toggle svg, .install-close svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.site-menu {
+  position: fixed;
+  top: 3.3rem;
+  left: 0.8rem;
+  min-width: 12rem;
+  padding: 0.3rem 0;
+  background-color: #faf6ef;
+  border: 1px solid #c4b79a;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(59, 47, 30, 0.12);
+  z-index: 30;
+}
+.site-menu[hidden] { display: none; }
+.site-menu [hidden] { display: none !important; }
+.site-menu a, .site-menu button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  color: #2a1f0e;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.site-menu a:hover, .site-menu button:hover { background-color: #e6ddd0; }
+
+.install {
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  margin: auto;
+  padding: 1.25rem 1.5rem 1.4rem;
+  overflow-y: auto;
+  background-color: #faf6ef;
+  border: 1px solid #c4b79a;
+  border-radius: 10px;
+  color: #2a1f0e;
+}
+.install::backdrop { background-color: rgba(42, 31, 14, 0.4); }
+.install-head { display: flex; align-items: center; justify-content: space-between; }
+.install h2 { font-size: 1.25rem; font-weight: 600; }
+.install h3 { font-size: 1.05rem; font-weight: 600; margin-top: 0.9rem; }
+.install ol { margin: 0.25rem 0 0 1.3rem; line-height: 1.5; }
+.install-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.6rem -0.9rem -0.6rem 0;
+  background: none;
+  border: none;
+  color: #6b5a42;
+  cursor: pointer;
+}
+.install-close:hover { color: #2a1f0e; }
+
+body.dark .menu-toggle { background-color: #1a1a1a; border-color: #4a3f30; color: #9a8a6e; }
+body.dark .menu-toggle:hover { background-color: #2a2520; color: #e8dcc8; }
+body.dark .site-menu, body.dark .install {
+  background-color: #252525;
+  border-color: #4a3f30;
+  color: #e8dcc8;
+}
+body.dark .site-menu a, body.dark .site-menu button { color: #e8dcc8; }
+body.dark .site-menu a:hover, body.dark .site-menu button:hover { background-color: #332d20; }
+body.dark .install::backdrop { background-color: rgba(0, 0, 0, 0.6); }
+body.dark .install-close { color: #9a8a6e; }
+body.dark .install-close:hover { color: #e8dcc8; }
