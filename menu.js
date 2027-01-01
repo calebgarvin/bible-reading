@@ -18,6 +18,9 @@
         <li>Tap “Install” or “Add” to confirm.</li>
       </ol>
     </section>`;
+  // Opened from a home screen icon there are no browser buttons, so the steps need a browser first
+  const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+  const note=standalone?`<p class="install-note">You’re using the home screen version now. To add it again or on another phone, first open mcheyneplan.com in Safari or Chrome.</p>`:"";
   const steps=/Android/i.test(navigator.userAgent)?android+iphone:iphone+android;
 
   document.body.insertAdjacentHTML("afterbegin",`
@@ -30,16 +33,13 @@
       <div class="install-head">
         <h2 id="installTitle">Add to home screen</h2>
         <button type="button" class="install-close" id="installClose" aria-label="Close"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
-      </div>${steps}
+      </div>${note}${steps}
     </dialog>`);
 
   const toggle=document.getElementById("menuToggle");
   const menu=document.getElementById("siteMenu");
   const installOpen=document.getElementById("installOpen");
   const install=document.getElementById("install");
-
-  // Already opened from the home screen, so there is nothing to add
-  if(navigator.standalone||matchMedia("(display-mode: standalone)").matches) installOpen.hidden=true;
 
   function setMenu(open){
     menu.hidden=!open;

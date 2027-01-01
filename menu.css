@@ -42,7 +42,6 @@
   z-index: 30;
 }
 .site-menu[hidden] { display: none; }
-.site-menu [hidden] { display: none !important; }
 .site-menu a, .site-menu button {
   display: flex;
   align-items: center;
@@ -74,6 +73,7 @@
 .install-head { display: flex; align-items: center; justify-content: space-between; }
 .install h2 { font-size: 1.25rem; font-weight: 600; }
 .install h3 { font-size: 1.05rem; font-weight: 600; margin-top: 0.9rem; }
+.install-note { margin-top: 0.6rem; line-height: 1.45; }
 .install ol { margin: 0.25rem 0 0 1.3rem; line-height: 1.5; }
 .install-close {
   display: flex;
